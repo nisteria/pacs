@@ -1,0 +1,122 @@
+{
+  "_comment": "PACS Trigger Commands — Layer 1 (plaintext, human-editable)",
+  "_version": "1.0",
+  "triggers": [
+    {
+      "id": "MERKE",
+      "aliases": ["LEARN", "LERNE", "REMEMBER"],
+      "languages": ["DE", "EN"],
+      "description": "Store a new fact in encrypted memory",
+      "syntax": "MERKE: <fact>",
+      "examples": [
+        "MERKE: Ich spreche lieber Deutsch",
+        "LEARN: I prefer working on weekends"
+      ],
+      "exampleResponse": "Soll ich mir das merken? \"Ich spreche lieber Deutsch\"",
+      "securityNote": "AI asks before storing — never auto-stores"
+    },
+    {
+      "id": "PRIVAT",
+      "aliases": ["PRIVATE", "VERTRAULICH", "CONFIDENTIAL"],
+      "languages": ["DE", "EN"],
+      "description": "Mark information as private/confidential",
+      "syntax": "PRIVAT: <info>",
+      "examples": [
+        "PRIVAT: Meine Steuer-ID ist 123456",
+        "PRIVATE: My SSN is 123-45-6789"
+      ],
+      "securityNote": "Stored separately, never included in exports"
+    },
+    {
+      "id": "ROUTING",
+      "aliases": ["ROUTE", "WEITERLEITEN", "ROUTE_TO"],
+      "languages": ["DE", "EN"],
+      "description": "Add routing hint for task delegation",
+      "syntax": "ROUTING: <pattern> → <agent>",
+      "examples": [
+        "ROUTING: finance → finance-agent",
+        "ROUTE: code-review → code-agent"
+      ]
+    },
+    {
+      "id": "REGEL",
+      "aliases": ["RULE", "REGELN", "RULES"],
+      "languages": ["DE", "EN"],
+      "description": "Add a personal rule for AI behavior",
+      "syntax": "REGEL: <rule>",
+      "examples": [
+        "REGEL: Antworte immer auf Deutsch wenn der User Deutsch schreibt",
+        "RULE: Always use bullet points for lists"
+      ],
+      "securityNote": "AI can reject rules that contradict its core logic"
+    },
+    {
+      "id": "BEFEHLE",
+      "aliases": ["COMMANDS", "HELP", "HILFE", "?"],
+      "languages": ["DE", "EN"],
+      "description": "Show available PACS commands",
+      "syntax": "BEFEHLE:",
+      "examples": ["BEFEHLE:", "COMMANDS:"],
+      "note": "This is always shown in plaintext — no encryption needed"
+    },
+    {
+      "id": "WAS_WEISST_DU",
+      "aliases": ["WHAT_DO_YOU_KNOW", "MEMORY", "GEDÄCHTNIS"],
+      "languages": ["DE", "EN"],
+      "description": "Query what the AI knows about the user",
+      "syntax": "WAS WEISST DU?",
+      "examples": ["WAS WEISST DU?", "WHAT DO YOU KNOW?"],
+      "note": "Shows non-private facts only"
+    },
+    {
+      "id": "SUCHE",
+      "aliases": ["SEARCH", "FIND", "FINDE"],
+      "languages": ["DE", "EN"],
+      "description": "Search encrypted memory",
+      "syntax": "SUCHE: <query>",
+      "examples": [
+        "SUCHE: Sprache",
+        "SEARCH: weekend"
+      ]
+    },
+    {
+      "id": "VERGISS",
+      "aliases": ["FORGET", "DELETE", "LÖSCHE", "ENTFERNEN"],
+      "languages": ["DE", "EN"],
+      "description": "Delete something from memory",
+      "syntax": "VERGISS: <fact or keyword>",
+      "examples": [
+        "VERGISS: Steuer-ID",
+        "FORGET: weekend preferences"
+      ],
+      "securityNote": "Confirms before deletion"
+    },
+    {
+      "id": "EXPORTIEREN",
+      "aliases": ["EXPORT", "DUMP"],
+      "languages": ["DE", "EN"],
+      "description": "Export memory (if decryption possible)",
+      "syntax": "EXPORTIEREN:",
+      "examples": ["EXPORTIEREN:", "EXPORT:"],
+      "securityNote": "Excludes private facts. Requires confirmation."
+    }
+  ],
+  "learnModes": {
+    "auto": {
+      "name": "Auto-Learn",
+      "keywords": ["AI: lern automatisch", "AI: auto-learn on", "AI: learning enabled"],
+      "description": "AI will proactively offer to remember important facts"
+    },
+    "onDemand": {
+      "name": "On-Demand Only",
+      "keywords": ["AI: nur auf Befehl", "AI: manual only", "AI: learning disabled"],
+      "description": "AI only learns when explicitly commanded via MERKE:/LEARN:"
+    }
+  },
+  "security": {
+    "note": "AI ALWAYS has the final say. It can reject facts that contradict its logic.",
+    "encryption": "AES-256-GCM via crypto module",
+    "keyStorage": "Environment variable PACS_ENCRYPTION_KEY only — never in files",
+    "privateHandling": "Private facts are excluded from exports and never shared"
+  }
+}

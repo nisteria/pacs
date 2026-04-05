@@ -1,0 +1,31 @@
+{
+  "name": "pacs-core",
+  "version": "0.1.0",
+  "description": "PACS — Personal AI Control System. Encrypted memory, routing, and learn mode for AI assistants.",
+
+  "main": "src/index.js",
+  "bin": {
+    "pacs": "./bin/pacs-cli.js"
+  },
+  "scripts": {
+    "bootstrap": "node src/bootstrap.js",
+    "test": "node src/test.js"
+  },
+  "keywords": [
+    "ai",
+    "memory",
+    "encrypted",
+    "personal-ai",
+    "pacs",
+    "agent",
+    "openclaw"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/pacs-core"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
